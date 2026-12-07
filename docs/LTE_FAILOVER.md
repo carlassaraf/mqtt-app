@@ -1,5 +1,7 @@
 # LTE failover (SIMCOM A7600)
 
+Scripts: [`kiosk/network/`](../kiosk/network/).
+
 Backup link for when the kiosk's WiFi drops. WiFi stays the preferred
 default route; LTE only carries traffic when WiFi is down.
 

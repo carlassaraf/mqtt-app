@@ -1,5 +1,8 @@
 # Screen on/off button (GPIO17)
 
+Code and systemd unit: [`kiosk/screen-button/`](../kiosk/screen-button/),
+[`kiosk/lora-smart-led-strips-app-screen-button.service`](../kiosk/lora-smart-led-strips-app-screen-button.service).
+
 Blanks and wakes the 7" HDMI display on a single button press — no full
 system shutdown involved, Chromium and the backend keep running the whole
 time. The touchscreen is a separate USB HID device, so it stays live

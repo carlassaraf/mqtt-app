@@ -2,7 +2,7 @@
 #          sudo systemctl enable --now lora-smart-led-strips-app-screen-button
 # Needs the Wayland session up first (wlr-randr talks to the labwc
 # compositor over WAYLAND_DISPLAY), and pi4 needs GPIO access -- see
-# screen-button/README.md. Depends on graphical.target rather than
+# docs/SCREEN_BUTTON.md. Depends on graphical.target rather than
 # lora-smart-led-strips-app-browser.service specifically, since this device may not have
 # that unit installed -- graphical.target is reached on boot on any Pi
 # configured for desktop auto-login either way.
