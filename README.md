@@ -1,4 +1,4 @@
-# LED kiosk controller
+# LoRa Smart LED Strips App
 
 Touchscreen kiosk app for a Raspberry Pi 4 that abstracts MQTT commands to an
 LED-strip device into a friendly button/slider interface, shows a live log of
@@ -31,9 +31,9 @@ kiosk/
   start_kiosk.sh                launches Chromium in kiosk mode
   launch_app.sh                 starts the backend (if not already running) + start_kiosk.sh
   update_app.sh                 git pull + restart backend + clear Chromium cache + relaunch
-  led-kiosk-backend.service     systemd unit for the FastAPI app
-  led-kiosk-browser.service     systemd unit for the kiosk browser
-  led-kiosk-launcher.desktop    one-click desktop icon that runs launch_app.sh
+  lora-smart-led-strips-app-backend.service     systemd unit for the FastAPI app
+  lora-smart-led-strips-app-browser.service     systemd unit for the kiosk browser
+  lora-smart-led-strips-app-launcher.desktop    one-click desktop icon that runs launch_app.sh
 config.example.json    copy to config.json and fill in your broker details
 ```
 
@@ -99,12 +99,12 @@ entirely and always sends that exact value; pair it with `"confirm": true` +
   the client ever asks "who else can control this."
 - **Client ID collision.** Masters use the MQTT client ID
   `columna-<inst>-<group>-<unit>` -- this app's config uses a different one
-  (`led-kiosk-controller`) on purpose. Don't change it to match the
+  (`lora-smart-led-strips-app`) on purpose. Don't change it to match the
   device's, or one of the two will get disconnected by the broker.
 
 ## Deploying to the Pi (outline)
 
-1. `git clone` (or copy) this folder to `/home/pi/led-kiosk`.
+1. `git clone` (or copy) this folder to `/home/pi/lora-smart-led-strips-app`.
 2. `python3 -m venv venv && venv/bin/pip install -r requirements.txt`
 3. `cp config.example.json config.json` and fill in the real broker
    host/topics.
@@ -120,10 +120,10 @@ entirely and always sends that exact value; pair it with `"confirm": true` +
    (starts the backend if it isn't already running, then opens the kiosk
    browser -- doesn't require the systemd services above to be installed):
    ```bash
-   chmod +x kiosk/launch_app.sh kiosk/led-kiosk-launcher.desktop
-   cp kiosk/led-kiosk-launcher.desktop ~/Desktop/           # icon on the desktop
+   chmod +x kiosk/launch_app.sh kiosk/lora-smart-led-strips-app-launcher.desktop
+   cp kiosk/lora-smart-led-strips-app-launcher.desktop ~/Desktop/           # icon on the desktop
    mkdir -p ~/.local/share/applications
-   cp kiosk/led-kiosk-launcher.desktop ~/.local/share/applications/  # and/or the app menu
+   cp kiosk/lora-smart-led-strips-app-launcher.desktop ~/.local/share/applications/  # and/or the app menu
    ```
    Note: the `.desktop` file intentionally has no comment lines -- PCManFM
    (Raspberry Pi OS's file manager) rejects `.desktop` files with comments

@@ -1,4 +1,4 @@
-# LED kiosk controller — project context
+# LoRa Smart LED Strips App — project context
 
 Handoff notes for continuing this project in a fresh session (Claude Code,
 VS Code, or otherwise). Drop this in the project root.
@@ -28,7 +28,7 @@ tested so far.
   large touch targets (deliberately not the generic "AI design" cream/serif
   or near-black/acid-green look).
 - **Kiosk lockdown**: not yet done. `kiosk/start_kiosk.sh` +
-  `led-kiosk-backend.service` + `led-kiosk-browser.service` are written but
+  `lora-smart-led-strips-app-backend.service` + `lora-smart-led-strips-app-browser.service` are written but
   unverified on real hardware. Needs: auto-login to a graphical session, a
   minimal window manager (e.g. `matchbox-window-manager`), and ideally a
   read-only root filesystem / overlayfs so power-cycling mid-write can't
@@ -122,7 +122,7 @@ Sending `FRM`/`BRI`/`BLK`/`ROT`/`INV`/`PPG1` pauses automatic mode until
 `<topic_prefix>/<inst>/` (`topic_prefix` in config.json must match the
 firmware's `CONFIG_APP_TOPIC_PREFIX`, default `columna`). Masters use the
 client ID `columna-<inst>-<group>-<unit>` — **this app must use a different
-one** (`led-kiosk-controller` in config) or the broker will boot one of the
+one** (`lora-smart-led-strips-app` in config) or the broker will boot one of the
 two connections on collision.
 
 **Out of scope / not built, by design:**
@@ -180,7 +180,7 @@ config.example.json               copy to config.json, already has real broker/t
    Wayland with the `labwc` compositor (Raspberry Pi OS on Debian 13
    trixie), not X11/matchbox as earlier docs in this repo assumed. It's
    also not confirmed that Chromium is actually launched via
-   `kiosk/start_kiosk.sh`/`led-kiosk-browser.service` on the live device —
+   `kiosk/start_kiosk.sh`/`lora-smart-led-strips-app-browser.service` on the live device —
    the running process has flags those scripts don't set, suggesting
    Raspberry Pi OS's own built-in kiosk-mode boot option may be what's
    actually in use. Worth confirming with the client before relying on

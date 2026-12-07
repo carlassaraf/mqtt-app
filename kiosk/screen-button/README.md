@@ -46,7 +46,7 @@ time this was set up — follow them in order rather than jumping to step 2.
    ```
 2. **Python packages**:
    ```
-   cd ~/led-kiosk
+   cd ~/lora-smart-led-strips-app
    venv/bin/pip install -r requirements.txt
    ```
    This installs `gpiozero`, `RPi.GPIO`, and `lgpio` (all Linux-only
@@ -69,17 +69,17 @@ time this was set up — follow them in order rather than jumping to step 2.
    device needs — see the unit file's own comments for why each one
    matters):
    ```
-   sudo cp led-kiosk-screen-button.service /etc/systemd/system/
+   sudo cp lora-smart-led-strips-app-screen-button.service /etc/systemd/system/
    sudo systemctl daemon-reload
-   sudo systemctl enable --now led-kiosk-screen-button
-   sudo systemctl status led-kiosk-screen-button   # should be active, no restart loop
+   sudo systemctl enable --now lora-smart-led-strips-app-screen-button
+   sudo systemctl status lora-smart-led-strips-app-screen-button   # should be active, no restart loop
    ```
 
 ## Verifying
 
 1. Press the button once while the kiosk is showing → the display should
    blank almost immediately. Confirm the backend/browser are still alive
-   underneath (`systemctl status led-kiosk-backend`, `ps aux | grep -i chromium`).
+   underneath (`systemctl status lora-smart-led-strips-app-backend`, `ps aux | grep -i chromium`).
 2. Press it again → the display should come back showing the live kiosk
    (not a reload).
 3. Touch the (still-live) touchscreen, or move a mouse if one's attached,
@@ -96,7 +96,7 @@ time this was set up — follow them in order rather than jumping to step 2.
 If the service is `active` but the button does nothing, check the logs
 while pressing it:
 ```
-journalctl -u led-kiosk-screen-button -f
+journalctl -u lora-smart-led-strips-app-screen-button -f
 ```
 and separately confirm the command works when run by hand:
 ```

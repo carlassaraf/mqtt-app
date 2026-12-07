@@ -1,4 +1,4 @@
-// LED kiosk frontend. Vanilla JS on purpose -- one file, no build step,
+// LoRa Smart LED Strips App frontend. Vanilla JS on purpose -- one file, no build step,
 // easy to tweak directly on the Pi if needed.
 //
 // Wire protocol reminder: each command is a single 3-letter code plus at

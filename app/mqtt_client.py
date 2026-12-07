@@ -309,7 +309,7 @@ def start(loop: asyncio.AbstractEventLoop):
 
     _client = mqtt.Client(
         mqtt.CallbackAPIVersion.VERSION2,
-        client_id=MQTT_CFG.get("client_id", "led-kiosk"),
+        client_id=MQTT_CFG.get("client_id", "lora-smart-led-strips-app"),
     )
     if MQTT_CFG.get("username"):
         _client.username_pw_set(MQTT_CFG["username"], MQTT_CFG.get("password"))
