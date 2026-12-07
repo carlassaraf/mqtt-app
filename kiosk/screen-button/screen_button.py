@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """GPIO button daemon: toggles the HDMI display on/off via wlopm.
 Standalone (not part of the FastAPI app) since it needs GPIO access and must
-keep working independent of the backend/browser. See README.md for wiring
+keep working independent of the backend/browser. See docs/SCREEN_BUTTON.md for wiring
 and setup."""
 import subprocess
 from signal import pause

@@ -1,7 +1,7 @@
 # No usepeerdns -- the carrier's DNS servers aren't reachable except over
 # this link itself, so accepting them would break resolution whenever
 # WiFi (not LTE) is actually carrying traffic. DNS is instead handled by a
-# static, link-independent resolv.conf -- see README.md.
+# static, link-independent resolv.conf -- see docs/LTE_FAILOVER.md.
 __SERIAL_DEV__
 __BAUD__
 local

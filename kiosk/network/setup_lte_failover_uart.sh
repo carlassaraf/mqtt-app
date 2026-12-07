@@ -1,6 +1,6 @@
 #!/bin/bash
 # One-time provisioning: dials the SIMCOM A7600 as a plain PPP data link
-# over its UART connection (GPIO14/15 -- see uart-ppp/ and the README),
+# over its UART connection (GPIO14/15 -- see uart-ppp/ and docs/LTE_FAILOVER.md),
 # used only when WiFi is down.
 #
 # This is the UART counterpart to setup_lte_failover.sh, which targets the

@@ -15,31 +15,37 @@ from pathlib import Path
 
 from app.config import APP_CFG, ROOT
 
-_LINUX_LOG_DIR = Path("/var/log/led-kiosk")
+_LINUX_LOG_DIR = Path("/var/log/lora-smart-led-strips-app")
+# Name used before the rename: devices whose systemd unit still declares
+# LogsDirectory=led-kiosk keep logging there until the unit is reinstalled.
+_LEGACY_LINUX_LOG_DIR = Path("/var/log/led-kiosk")
 
 
 def _resolve_log_dir() -> Path:
     """
-    Prefers the standard Linux log location, /var/log/led-kiosk. On the Pi
-    this only works because kiosk/led-kiosk-backend.service declares
-    `LogsDirectory=led-kiosk`, which makes systemd pre-create that directory
+    Prefers the standard Linux log location, /var/log/lora-smart-led-strips-app. On the Pi
+    this only works because kiosk/lora-smart-led-strips-app-backend.service declares
+    `LogsDirectory=lora-smart-led-strips-app`, which makes systemd pre-create that directory
     (owned by the service's User=) before this code ever runs -- plain
     application code can't mkdir under /var/log without root.
 
-    Falls back to a repo-local logs/ directory, which covers local dev
-    (laptop, `uvicorn --reload`, no systemd involved) where /var/log/led-kiosk
+    Then tries the pre-rename /var/log/led-kiosk (devices still running the
+    old unit). Falls back to a repo-local logs/ directory, which covers local dev
+    (laptop, `uvicorn --reload`, no systemd involved) where /var/log/lora-smart-led-strips-app
     doesn't exist and can't be created.
     """
-    try:
-        _LINUX_LOG_DIR.mkdir(parents=True, exist_ok=True)
-        probe = _LINUX_LOG_DIR / ".write_test"
-        probe.touch()
-        probe.unlink()
-        return _LINUX_LOG_DIR
-    except OSError:
-        fallback = ROOT / "logs"
-        fallback.mkdir(parents=True, exist_ok=True)
-        return fallback
+    for candidate in (_LINUX_LOG_DIR, _LEGACY_LINUX_LOG_DIR):
+        try:
+            candidate.mkdir(parents=True, exist_ok=True)
+            probe = candidate / ".write_test"
+            probe.touch()
+            probe.unlink()
+            return candidate
+        except OSError:
+            continue
+    fallback = ROOT / "logs"
+    fallback.mkdir(parents=True, exist_ok=True)
+    return fallback
 
 
 _logger = logging.getLogger("mqtt.messages")

@@ -1,7 +1,7 @@
-# LED kiosk controller — project context
+# LoRa Smart LED Strips App — project context
 
 Handoff notes for continuing this project in a fresh session (Claude Code,
-VS Code, or otherwise). Drop this in the project root.
+VS Code, or otherwise).
 
 ## What this is
 
@@ -28,7 +28,7 @@ tested so far.
   large touch targets (deliberately not the generic "AI design" cream/serif
   or near-black/acid-green look).
 - **Kiosk lockdown**: not yet done. `kiosk/start_kiosk.sh` +
-  `led-kiosk-backend.service` + `led-kiosk-browser.service` are written but
+  `lora-smart-led-strips-app-backend.service` + `lora-smart-led-strips-app-browser.service` are written but
   unverified on real hardware. Needs: auto-login to a graphical session, a
   minimal window manager (e.g. `matchbox-window-manager`), and ideally a
   read-only root filesystem / overlayfs so power-cycling mid-write can't
@@ -74,7 +74,7 @@ command goes out as part of a numbered **order**:
 - Maintenance goes to one unit on `<prefix>/<inst>/<group>/<unit>/cmd`:
   `STA` (fresh status) and `ROL` (roll call of a group, unit 0 only).
 
-See `docs/ARCHITECTURE.md` §12 in the firmware repo for the design.
+See `docs/ARCHITECTURE.md` §12 in the [main repo](https://github.com/carlassaraf/lora_smart_led_strips/tree/main/docs) for the design.
 
 **Firmware 1.x devices (temporary): the NQN column.** Until it's replaced,
 the NQN unit still runs the old firmware, listed under `legacy_devices` in
@@ -122,7 +122,7 @@ Sending `FRM`/`BRI`/`BLK`/`ROT`/`INV`/`PPG1` pauses automatic mode until
 `<topic_prefix>/<inst>/` (`topic_prefix` in config.json must match the
 firmware's `CONFIG_APP_TOPIC_PREFIX`, default `columna`). Masters use the
 client ID `columna-<inst>-<group>-<unit>` — **this app must use a different
-one** (`led-kiosk-controller` in config) or the broker will boot one of the
+one** (`lora-smart-led-strips-app` in config) or the broker will boot one of the
 two connections on collision.
 
 **Out of scope / not built, by design:**
@@ -161,8 +161,8 @@ app/
   templates/index.html
 profiles/device_commands.json   <- edit this to add/adjust commands, no code changes needed (labels in Spanish)
 kiosk/                            start script + 2 systemd units (untested on hardware)
-  network/                         LTE failover scripts + README (untested on hardware, see gap #1 below)
-  screen-button/                   GPIO button daemon that blanks/wakes the HDMI display via X11 DPMS, README + systemd unit
+  network/                         LTE failover scripts, docs/LTE_FAILOVER.md (untested on hardware, see gap #1 below)
+  screen-button/                   GPIO button daemon that blanks/wakes the HDMI display, docs/SCREEN_BUTTON.md + systemd unit
 config.example.json               copy to config.json, already has real broker/topics filled in
 ```
 
@@ -170,7 +170,7 @@ config.example.json               copy to config.json, already has real broker/t
 
 1. **WiFi/LTE failover** for the A7600 — scripts written in
    `kiosk/network/` (`switch_a7600_qmi.sh`, `setup_lte_failover.sh`, see
-   that folder's README) using NetworkManager + ModemManager in QMI mode,
+   [`LTE_FAILOVER.md`](LTE_FAILOVER.md)) using NetworkManager + ModemManager in QMI mode,
    kernel-level failover via route metrics. **Not yet run against the
    physical A7600 + Pi** — review before running, especially the AT port
    and USB mode-switch command. `/api/status` now also reports
@@ -180,7 +180,7 @@ config.example.json               copy to config.json, already has real broker/t
    Wayland with the `labwc` compositor (Raspberry Pi OS on Debian 13
    trixie), not X11/matchbox as earlier docs in this repo assumed. It's
    also not confirmed that Chromium is actually launched via
-   `kiosk/start_kiosk.sh`/`led-kiosk-browser.service` on the live device —
+   `kiosk/start_kiosk.sh`/`lora-smart-led-strips-app-browser.service` on the live device —
    the running process has flags those scripts don't set, suggesting
    Raspberry Pi OS's own built-in kiosk-mode boot option may be what's
    actually in use. Worth confirming with the client before relying on
@@ -193,12 +193,12 @@ config.example.json               copy to config.json, already has real broker/t
    output-power-management protocol) on each press; touchscreen (USB,
    separate from the display) stays live throughout. Requires
    `sudo apt install wlopm` on-device. **Important pitfall already hit and
-   documented in the folder's README**: `wlr-randr --off`/`--on` looks like
+   documented in [`SCREEN_BUTTON.md`](SCREEN_BUTTON.md)**: `wlr-randr --off`/`--on` looks like
    the obvious tool but uses a different protocol that fully disables the
    output — re-enabling it that way failed outright and left the display
    stuck off until a reboot; don't use it for this. **Still unconfirmed**:
    whether touch/mouse input wakes a display blanked via `wlopm` the way
-   X11's DPMS guaranteed (see the folder's README for the fallback if not).
+   X11's DPMS guaranteed (see [`SCREEN_BUTTON.md`](SCREEN_BUTTON.md) for the fallback if not).
 4. **Minimize button** (topbar, `app/routes/system.py` `minimize_browser()`)
    — **confirmed working on hardware**: `wlrctl toplevel minimize chromium`
    hides the window, `wlrctl toplevel focus chromium` (used in

@@ -2,7 +2,7 @@
   "mqtt": {
     "host": "broker.hivemq.com",
     "port": 1883,
-    "client_id": "led-kiosk-controller",
+    "client_id": "lora-smart-led-strips-app",
     "username": null,
     "password": null,
     "qos": 1

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Launches Chromium in kiosk mode pointed at the local backend.
-# Run as the desktop user via the led-kiosk-browser systemd service (see the
+# Run as the desktop user via the lora-smart-led-strips-app-browser systemd service (see the
 # .service files in this folder) or an X11 autostart entry.
 
 # Wait for the backend to actually be up before pointing the browser at it.

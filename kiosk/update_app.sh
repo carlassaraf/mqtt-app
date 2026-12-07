@@ -10,7 +10,10 @@
 # (no kill, no cache clear, no relaunch) if there's nothing to pull -- the
 # update button shouldn't interrupt the client's session for a no-op.
 set -e
-APP_DIR="$HOME/led-kiosk"
+# Repo root, derived from this script's location so it works wherever the
+# repo is cloned (e.g. ~/lora-smart-led-strips-app, or ~/led-kiosk on
+# devices deployed before the rename).
+APP_DIR="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 cd "$APP_DIR"
 
 echo "==> checking for updates"
