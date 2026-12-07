@@ -36,8 +36,8 @@ real broker/device on your network).
 | [`docs/SCREEN_BUTTON.md`](docs/SCREEN_BUTTON.md) | GPIO button that blanks/wakes the display |
 
 The MQTT contract the app implements is specified by the firmware, in the
-main repository's [`docs/`](https://github.com/carlassaraf/lora_smart_led_strips/tree/main/docs)
-(`MQTT_GUIDE.md`, `BACKEND_CHANGES.md`).
+main repository's [`docs/MQTT_GUIDE.md`](https://github.com/carlassaraf/lora_smart_led_strips/blob/main/docs/MQTT_GUIDE.md): topics, orders, JSON status
+and the numbering rules the installation manager follows (§3.4).
 
 ## Repository layout
 

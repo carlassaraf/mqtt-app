@@ -48,7 +48,7 @@ entirely and always sends that exact value; pair it with `"confirm": true` +
   (`lora-smart-led-strips-app`) on purpose. Don't change it to match the
   device's, or one of the two will get disconnected by the broker.
 
-The full MQTT contract (topics, orders, JSON status) is defined by the
-firmware: see `docs/MQTT_GUIDE.md` and `docs/BACKEND_CHANGES.md` in the
-[LoRa Smart LED Strips repository](https://github.com/carlassaraf/lora_smart_led_strips/tree/main/docs).
+The full MQTT contract (topics, orders, JSON status, numbering rules) is
+defined by the firmware: see [`docs/MQTT_GUIDE.md`](https://github.com/carlassaraf/lora_smart_led_strips/blob/main/docs/MQTT_GUIDE.md) in the LoRa Smart
+LED Strips repository.
 
